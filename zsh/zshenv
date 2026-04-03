@@ -1,0 +1,17 @@
+# .zshenv is sourced for ALL zsh shells (login, interactive, non-interactive)
+# This is the best place for environment variables like PATH
+
+# Local bin (prepend to prioritize local binaries)
+if [ -d "$HOME/.local/bin" ]; then
+    export PATH="$HOME/.local/bin:$PATH"
+fi
+
+# Dotnet tools
+if [ -d "$HOME/.dotnet/tools" ]; then
+    export PATH="$PATH:$HOME/.dotnet/tools"
+fi
+
+# Neovim Mason netcoredbg
+if [ -d "$HOME/.local/share/nvim/mason/packages/netcoredbg" ]; then
+    export PATH="$PATH:$HOME/.local/share/nvim/mason/packages/netcoredbg"
+fi

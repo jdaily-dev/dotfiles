@@ -1,0 +1,30 @@
+os:
+  editPreset: 'nvim-remote'
+  edit: 'nvr -cc "close" --remote {{filename}}'
+  editAtLine: 'nvr -cc "close" --remote +{{line}} {{filename}}'
+  openCommand: 'nvr -cc "close" --remote {{filename}}'
+
+customCommands:
+  - key: 'n'
+    context: 'worktrees'
+    description: 'Create worktree from base branch'
+    prompts:
+      - type: 'input'
+        title: 'Base branch (will fetch latest)'
+        key: 'BaseBranch'
+        initialValue: 'master'
+      - type: 'input'
+        title: 'New branch/worktree name'
+        key: 'NewBranch'
+        initialValue: ''
+    command: 'git fetch origin {{.Form.BaseBranch}} && git worktree add --no-track -b {{.Form.NewBranch}} ../{{.Form.NewBranch}} origin/{{.Form.BaseBranch}} && (cd ../{{.Form.NewBranch}} && git submodule update --init --recursive) && (WORKTREE_PATH=$(cd ../{{.Form.NewBranch}} && pwd) && GIT_ROOT=$(git rev-parse --show-toplevel) && SOCKET_HASH=$(echo -n "$GIT_ROOT" | sha256sum | cut -c1-8) && nvim --server /tmp/nvimsocket-$SOCKET_HASH --remote-send "<Cmd>lua require(\"git-worktree\").switch_worktree(\"$WORKTREE_PATH\")<CR>" 2>/dev/null) || true'
+
+  - key: 'N'
+    context: 'remoteBranches'
+    description: 'Create worktree from this remote branch'
+    prompts:
+      - type: 'input'
+        title: 'Worktree name'
+        key: 'WorktreeName'
+        initialValue: '{{.SelectedRemoteBranch.Name}}'
+    command: 'git fetch {{.SelectedRemoteBranch.RemoteName}} {{.SelectedRemoteBranch.Name}} && git worktree add -b {{.Form.WorktreeName}} ../{{.Form.WorktreeName}} {{.SelectedRemoteBranch.RemoteName}}/{{.SelectedRemoteBranch.Name}} && (cd ../{{.Form.WorktreeName}} && git submodule update --init --recursive) && (WORKTREE_PATH=$(cd ../{{.Form.WorktreeName}} && pwd) && GIT_ROOT=$(git rev-parse --show-toplevel) && SOCKET_HASH=$(echo -n "$GIT_ROOT" | sha256sum | cut -c1-8) && nvim --server /tmp/nvimsocket-$SOCKET_HASH --remote-send "<Cmd>lua require(\"git-worktree\").switch_worktree(\"$WORKTREE_PATH\")<CR>" 2>/dev/null) || true'

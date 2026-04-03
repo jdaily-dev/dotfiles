@@ -11,8 +11,10 @@ fi
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
-# Allow wsl to open windows browser
-export BROWSER="wslview"
+# WSL: open URLs in Windows browser
+if [[ "$(uname -r)" == *microsoft* ]]; then
+  export BROWSER="wslview"
+fi
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
@@ -136,25 +138,16 @@ _wt_nav() {
   fi
 }
 
-alias emsmc="cd ~/EMSMC"
-alias win_emsmc="cd /mnt/c/Users/jacob.daily/EMSMC"
+# Project aliases
+# alias projects="cd ~/Projects"
 
-e2()         { _wt_nav ~/EMSMC/EMSmart2.0 "$1"; }
-e2common()   { _wt_nav ~/EMSMC/EMSmart2.0-Common "$1"; }
-e2audit()    { _wt_nav ~/EMSMC/EMSmart2.0-Audit "$1"; }
-e2importer() { _wt_nav ~/EMSMC/EMSmart2.0-Importer "$1"; }
-e2exporter() { _wt_nav ~/EMSMC/EMSmart2.0-Exporter "$1"; }
-e2batcher()  { _wt_nav ~/EMSMC/EMSmart2.0-Scheduled-Batcher "$1"; }
-e2po()       { cd ~/EMSMC/performance-optimization; }
-e2client()   { _wt_nav ~/EMSMC/EMSmart2.0-Client-Application "$1"; }
+# Worktree navigation shortcuts using _wt_nav helper above
+# myrepo() { _wt_nav ~/Projects/my-repo "$1"; }
 
-alias win_e2="cd /mnt/c/Users/jacob.daily/EMSMC/EMSmart2.0"
-alias win_e2common="cd /mnt/c/Users/jacob.daily/EMSMC/EMSmart2.0-Common"
-alias win_e2audit="cd /mnt/c/Users/jacob.daily/EMSMC/EMSmart2.0-Audit"
-alias win_e2importer="cd /mnt/c/Users/jacob.daily/EMSMC/EMSmart2.0-Importer"
-alias win_e2exporter="cd /mnt/c/Users/jacob.daily/EMSMC/EMSmart2.0-Exporter"
-alias win_e2batcher="cd /mnt/c/Users/jacob.daily/EMSMC/EMSmart2.0-Scheduled-Batcher"
-alias win_e2client="cd /mnt/c/Users/jacob.daily/EMSMC/EMSmart2.0-Client-Application"
+# WSL: aliases for Windows-side paths
+if [[ "$(uname -r)" == *microsoft* ]]; then
+  # alias win_projects="cd /mnt/c/Users/your.name/Projects"
+fi
 
 alias ls="lsd"
 alias l='ls -l'
